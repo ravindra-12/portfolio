@@ -1,0 +1,692 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)", 
+            sm: "calc(var(--radius) - 4px)",
+          },
+          colors: {
+            background: "var(--background)",
+            foreground: "var(--foreground)",
+            card: {
+              DEFAULT: "var(--card)",
+              foreground: "var(--card-foreground)",
+            },
+            popover: {
+              DEFAULT: "var(--popover)",
+              foreground: "var(--popover-foreground)",
+            },
+            primary: {
+              DEFAULT: "var(--primary)",
+              foreground: "var(--primary-foreground)",
+            },
+            secondary: {
+              DEFAULT: "var(--secondary)",
+              foreground: "var(--secondary-foreground)",
+            },
+            muted: {
+              DEFAULT: "var(--muted)",
+              foreground: "var(--muted-foreground)",
+            },
+            accent: {
+              DEFAULT: "var(--accent)",
+              foreground: "var(--accent-foreground)",
+            },
+            destructive: {
+              DEFAULT: "var(--destructive)",
+              foreground: "var(--destructive-foreground)",
+            },
+            border: "var(--border)",
+            input: "var(--input)",
+            ring: "var(--ring)",
+          },
+          fontFamily: {
+            sans: ["var(--font-sans)"],
+          }
+        },
+      }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      :root {
+        --background: hsl(210 40% 98%);
+        --foreground: hsl(210 40% 8%);
+        --card: hsl(210 40% 100%);
+        --card-foreground: hsl(210 40% 15%);
+        --popover: hsl(210 40% 100%);
+        --popover-foreground: hsl(210 40% 8%);
+        --primary: hsl(217 91% 60%);
+        --primary-foreground: hsl(210 40% 98%);
+        --secondary: hsl(210 40% 96%);
+        --secondary-foreground: hsl(210 40% 10%);
+        --muted: hsl(210 40% 96%);
+        --muted-foreground: hsl(210 40% 45%);
+        --accent: hsl(142 76% 36%);
+        --accent-foreground: hsl(210 40% 98%);
+        --destructive: hsl(0 84% 60%);
+        --destructive-foreground: hsl(210 40% 98%);
+        --border: hsl(210 40% 87%);
+        --input: hsl(210 40% 87%);
+        --ring: hsl(217 91% 60%);
+        --radius: 0.75rem;
+        --font-sans: 'Inter', sans-serif;
+      }
+      
+      * {
+        font-family: var(--font-sans);
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      .hero-gradient {
+        background: linear-gradient(135deg, var(--primary) 0%, hsl(260 91% 70%) 100%);
+      }
+      
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-5px);
+      }
+      
+      .skill-badge {
+        transition: all 0.2s ease;
+      }
+      
+      .skill-badge:hover {
+        transform: scale(1.05);
+      }
+      
+      .nav-link {
+        transition: all 0.2s ease;
+      }
+      
+      .nav-link:hover {
+        color: var(--primary);
+      }
+      
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -8px;
+        top: 8px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--primary);
+        border: 3px solid var(--background);
+      }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-md border-b border-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex-shrink-0">
+          <span class="text-xl font-bold text-primary">Developer</span>
+        </div>
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a href="#home" class="nav-link text-foreground hover:text-primary font-medium">Home</a>
+            <a href="#about" class="nav-link text-foreground hover:text-primary font-medium">About</a>
+            <a href="#skills" class="nav-link text-foreground hover:text-primary font-medium">Skills</a>
+            <a href="#experience" class="nav-link text-foreground hover:text-primary font-medium">Experience</a>
+            <a href="#projects" class="nav-link text-foreground hover:text-primary font-medium">Projects</a>
+            <a href="#contact" class="nav-link text-foreground hover:text-primary font-medium">Contact</a>
+          </div>
+        </div>
+        <div class="md:hidden">
+          <button class="text-foreground hover:text-primary">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-gradient min-h-screen flex items-center justify-center text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="space-y-8">
+        <div class="space-y-4">
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight">
+            Full Stack Web
+            <br />
+            <span class="text-accent">Developer</span>
+          </h1>
+          <p class="text-xl sm:text-2xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+            Passionate and results-driven developer with expertise in modern technologies to create dynamic and user-centric web applications
+          </p>
+        </div>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <button class="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 hover:scale-105">
+            <i class="fas fa-download mr-2"></i>
+            Download Resume
+          </button>
+          <button class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200">
+            <i class="fas fa-envelope mr-2"></i>
+            Get In Touch
+          </button>
+        </div>
+        
+        <div class="flex justify-center space-x-6 pt-8">
+          <a href="#" class="text-white hover:text-accent text-2xl transition-colors duration-200">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" class="text-white hover:text-accent text-2xl transition-colors duration-200">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="#" class="text-white hover:text-accent text-2xl transition-colors duration-200">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="text-white hover:text-accent text-2xl transition-colors duration-200">
+            <i class="fas fa-globe"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">About Me</h2>
+        <div class="w-24 h-1 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <h3 class="text-2xl font-semibold text-foreground">
+            Crafting Digital Solutions with Modern Technologies
+          </h3>
+          <p class="text-muted-foreground text-lg leading-relaxed">
+            With over 2+ years of professional experience at Murmu Software Infotech, I specialize in building 
+            scalable web applications using cutting-edge technologies. My expertise spans both frontend and 
+            backend development, ensuring seamless user experiences and robust system architecture.
+          </p>
+          <p class="text-muted-foreground text-lg leading-relaxed">
+            I'm proficient in modern frameworks like React.js, Express.js, and Laravel, with strong database 
+            management skills in MySQL and MongoDB. My passion lies in creating efficient, maintainable code 
+            and staying updated with the latest industry trends.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-6 pt-6">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-primary">2+</div>
+              <div class="text-muted-foreground">Years Experience</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-primary">50+</div>
+              <div class="text-muted-foreground">Projects Completed</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex justify-center">
+          <!-- Professional developer workspace with multiple monitors and modern setup -->
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+               alt="Developer workspace with computer setup" 
+               class="rounded-xl shadow-2xl w-full max-w-md h-auto" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 bg-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">Technical Skills</h2>
+        <div class="w-24 h-1 bg-primary mx-auto"></div>
+        <p class="text-muted-foreground text-lg mt-6 max-w-2xl mx-auto">
+          Expertise across the full technology stack with a focus on modern web development
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="bg-card rounded-xl p-8 shadow-lg card-hover">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-laptop-code text-2xl text-blue-600"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-foreground mb-2">Frontend Development</h3>
+            <p class="text-muted-foreground">Modern, responsive user interfaces with React.js and cutting-edge styling frameworks</p>
+          </div>
+        </div>
+        
+        <div class="bg-card rounded-xl p-8 shadow-lg card-hover">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-server text-2xl text-green-600"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-foreground mb-2">Backend Development</h3>
+            <p class="text-muted-foreground">Robust server-side applications with Node.js, Express.js, and Laravel frameworks</p>
+          </div>
+        </div>
+        
+        <div class="bg-card rounded-xl p-8 shadow-lg card-hover">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-database text-2xl text-purple-600"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-foreground mb-2">Database Management</h3>
+            <p class="text-muted-foreground">Efficient data solutions with MySQL, MongoDB, and modern database optimization</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fab fa-react text-3xl text-blue-500 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">React.js</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fab fa-node-js text-3xl text-green-500 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">Node.js</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fab fa-js-square text-3xl text-yellow-500 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">JavaScript</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fab fa-php text-3xl text-purple-500 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">PHP</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fas fa-code text-3xl text-blue-600 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">TypeScript</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fas fa-database text-3xl text-red-500 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">MySQL</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fab fa-laravel text-3xl text-red-600 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">Laravel</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fas fa-mobile-alt text-3xl text-blue-500 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">React Native</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fab fa-bootstrap text-3xl text-purple-600 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">Bootstrap</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fas fa-wind text-3xl text-teal-500 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">TailwindCSS</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fas fa-rocket text-3xl text-gray-600 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">Express.js</div>
+        </div>
+        <div class="skill-badge bg-card p-4 rounded-lg text-center shadow-md hover:shadow-lg">
+          <i class="fas fa-cloud text-3xl text-blue-400 mb-2"></i>
+          <div class="text-sm font-medium text-foreground">DevOps</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-20 bg-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">Work Experience</h2>
+        <div class="w-24 h-1 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="max-w-4xl mx-auto">
+        <div class="relative">
+          <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-border"></div>
+          
+          <div class="timeline-item relative pl-12 pb-12">
+            <div class="bg-card rounded-xl p-8 shadow-lg card-hover">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                <div>
+                  <h3 class="text-xl font-semibold text-foreground">Full-stack Developer</h3>
+                  <div class="text-primary font-medium">Murmu Software Infotech</div>
+                </div>
+                <div class="text-muted-foreground">
+                  <i class="fas fa-calendar-alt mr-1"></i>
+                  Feb 2023 - Present · 2 yrs 7 mos
+                </div>
+              </div>
+              
+              <div class="flex items-center text-muted-foreground mb-4">
+                <i class="fas fa-map-marker-alt mr-2"></i>
+                Ranchi, Jharkhand, India · On-site
+              </div>
+              
+              <div class="space-y-3 text-muted-foreground">
+                <p>• Developing and maintaining full-stack web applications using modern technologies including React.js, Node.js, and Laravel</p>
+                <p>• Implementing responsive frontend designs with TailwindCSS and Bootstrap for optimal user experience across devices</p>
+                <p>• Building robust backend APIs with Express.js and managing database operations with MySQL and MongoDB</p>
+                <p>• Collaborating with cross-functional teams to deliver high-quality software solutions on schedule</p>
+                <p>• Participating in code reviews and implementing best practices for maintainable and scalable applications</p>
+              </div>
+              
+              <div class="flex flex-wrap gap-2 mt-6">
+                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">React.js</span>
+                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Node.js</span>
+                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Laravel</span>
+                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">MySQL</span>
+                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 bg-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">Featured Projects</h2>
+        <div class="w-24 h-1 bg-primary mx-auto"></div>
+        <p class="text-muted-foreground text-lg mt-6 max-w-2xl mx-auto">
+          A showcase of my recent work and technical expertise
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-card rounded-xl overflow-hidden shadow-lg card-hover">
+          <!-- E-commerce web application interface with modern design -->
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+               alt="E-commerce application interface" 
+               class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-foreground mb-2">E-Commerce Platform</h3>
+            <p class="text-muted-foreground mb-4">
+              Full-stack e-commerce solution with React.js frontend, Node.js backend, and secure payment integration.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React.js</span>
+              <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Node.js</span>
+              <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">MongoDB</span>
+            </div>
+            <div class="flex space-x-4">
+              <a href="#" class="text-primary hover:text-primary/80 font-medium">
+                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+              </a>
+              <a href="#" class="text-muted-foreground hover:text-foreground">
+                <i class="fab fa-github mr-1"></i>Code
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-card rounded-xl overflow-hidden shadow-lg card-hover">
+          <!-- Task management application dashboard interface -->
+          <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+               alt="Task management dashboard" 
+               class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-foreground mb-2">Task Management App</h3>
+            <p class="text-muted-foreground mb-4">
+              Collaborative project management tool with real-time updates, built with Laravel and Vue.js.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Laravel</span>
+              <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Vue.js</span>
+              <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">MySQL</span>
+            </div>
+            <div class="flex space-x-4">
+              <a href="#" class="text-primary hover:text-primary/80 font-medium">
+                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+              </a>
+              <a href="#" class="text-muted-foreground hover:text-foreground">
+                <i class="fab fa-github mr-1"></i>Code
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-card rounded-xl overflow-hidden shadow-lg card-hover">
+          <!-- Mobile app interface showing React Native application -->
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+               alt="Mobile application interface" 
+               class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <h3 class="text-xl font-semibold text-foreground mb-2">Mobile Social App</h3>
+            <p class="text-muted-foreground mb-4">
+              Cross-platform mobile application built with React Native and Firebase backend integration.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React Native</span>
+              <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Firebase</span>
+              <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">TypeScript</span>
+            </div>
+            <div class="flex space-x-4">
+              <a href="#" class="text-primary hover:text-primary/80 font-medium">
+                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+              </a>
+              <a href="#" class="text-muted-foreground hover:text-foreground">
+                <i class="fab fa-github mr-1"></i>Code
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <button class="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-105">
+          <i class="fab fa-github mr-2"></i>
+          View All Projects on GitHub
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">Let's Work Together</h2>
+        <div class="w-24 h-1 bg-primary mx-auto"></div>
+        <p class="text-muted-foreground text-lg mt-6 max-w-2xl mx-auto">
+          Ready to bring your ideas to life? Let's discuss your next project
+        </p>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="space-y-8">
+          <div>
+            <h3 class="text-2xl font-semibold text-foreground mb-6">Get In Touch</h3>
+            <p class="text-muted-foreground text-lg leading-relaxed mb-6">
+              I'm always interested in new opportunities and exciting projects. Whether you have a 
+              specific project in mind or just want to connect, feel free to reach out.
+            </p>
+          </div>
+          
+          <div class="space-y-6">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                <i class="fas fa-envelope text-primary text-xl"></i>
+              </div>
+              <div>
+                <div class="font-medium text-foreground">Email</div>
+                <div class="text-muted-foreground">developer@example.com</div>
+              </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                <i class="fas fa-phone text-primary text-xl"></i>
+              </div>
+              <div>
+                <div class="font-medium text-foreground">Phone</div>
+                <div class="text-muted-foreground">+91 XXXXX XXXXX</div>
+              </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+              </div>
+              <div>
+                <div class="font-medium text-foreground">Location</div>
+                <div class="text-muted-foreground">Ranchi, Jharkhand, India</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex space-x-4 pt-6">
+            <a href="#" class="w-12 h-12 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="#" class="w-12 h-12 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="w-12 h-12 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="bg-card rounded-xl p-8 shadow-lg">
+          <form class="space-y-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-foreground mb-2">Name</label>
+              <input type="text" id="name" name="name" 
+                     class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent outline-none transition-all" 
+                     placeholder="Your Name" />
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium text-foreground mb-2">Email</label>
+              <input type="email" id="email" name="email" 
+                     class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent outline-none transition-all" 
+                     placeholder="your.email@example.com" />
+            </div>
+            
+            <div>
+              <label for="subject" class="block text-sm font-medium text-foreground mb-2">Subject</label>
+              <input type="text" id="subject" name="subject" 
+                     class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent outline-none transition-all" 
+                     placeholder="Project Discussion" />
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-foreground mb-2">Message</label>
+              <textarea id="message" name="message" rows="5" 
+                        class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent outline-none transition-all resize-none" 
+                        placeholder="Tell me about your project..."></textarea>
+            </div>
+            
+            <button type="submit" 
+                    class="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-3 rounded-lg font-semibold transition-all duration-200 hover:scale-[1.02]">
+              <i class="fas fa-paper-plane mr-2"></i>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-secondary py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <div class="text-2xl font-bold text-foreground mb-4">Full Stack Developer</div>
+        <p class="text-muted-foreground mb-6">Building the future, one line of code at a time.</p>
+        
+        <div class="flex justify-center space-x-6 mb-8">
+          <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+            <i class="fab fa-github text-xl"></i>
+          </a>
+          <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+            <i class="fab fa-linkedin text-xl"></i>
+          </a>
+          <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+            <i class="fab fa-twitter text-xl"></i>
+          </a>
+          <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+            <i class="fas fa-globe text-xl"></i>
+          </a>
+        </div>
+        
+        <div class="border-t border-border pt-8">
+          <p class="text-muted-foreground">
+            © 2024 Full Stack Developer. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Smooth scroll for navigation links
+      const navLinks = document.querySelectorAll('a[href^="#"]');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Active navigation highlighting
+      const sections = document.querySelectorAll('section[id]');
+      const navItems = document.querySelectorAll('nav a[href^="#"]');
+
+      function highlightNavigation() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= sectionTop - 200) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navItems.forEach(item => {
+          item.classList.remove('text-primary');
+          if (item.getAttribute('href') === `#${current}`) {
+            item.classList.add('text-primary');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', highlightNavigation);
+      
+      // Form submission handler
+      const contactForm = document.querySelector('form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          // TODO: Implement form submission logic
+          alert('Thank you for your message! I will get back to you soon.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
